@@ -1,32 +1,42 @@
-.residays-promo-shell {
-    --promo-navy: #092b68;
-    position: relative;
-    width: 100%;
-    height: 15vw;
-    margin: 0;
-    overflow: hidden;
-    border-bottom: 2px solid var(--promo-navy);
-    background: #eef8ff;
-    box-shadow: 0 10px 28px rgba(4, 25, 67, 0.14);
-    box-sizing: border-box;
-    line-height: 0;
-    transition: background 180ms ease, border-radius 180ms ease;
+/* Native text stays readable at phone sizes; download needs no QR scanner. */
+.residays-promo-shell { --promo-navy:#102b55; position:relative; width:100%; height:auto; margin:0 0 20px; box-sizing:border-box; border-bottom:1px solid #c7d7ef; background:linear-gradient(110deg,#f3f7ff,#e3edff); color:var(--promo-navy); font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.residays-promo-shell * { box-sizing:border-box; }
+.residays-promo__inner { max-width:1240px; margin:auto; padding:22px 80px 22px 24px; display:grid; grid-template-columns:64px minmax(0,1fr) auto; align-items:center; gap:20px; }
+.residays-promo__inner[hidden] { display:none; }
+.residays-promo__icon { display:block; width:64px; height:64px; border-radius:16px; box-shadow:0 5px 16px #102b5518; }
+.residays-promo-shell p { margin:0; padding:0; text-align:left; color:inherit; }
+.residays-promo__name { font-size:13px; font-weight:650; letter-spacing:.025em; opacity:.8; }
+.residays-promo__title { font-size:clamp(20px,2.1vw,27px); line-height:1.2; font-weight:700; letter-spacing:-.035em; margin-top:4px!important; }
+.residays-promo__detail { max-width:590px; font-size:14px; margin-top:8px!important; color:#405779!important; }
+.residays-promo__short { display:none; }
+.residays-promo__actions { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.residays-promo__app-link { display:inline-flex; padding:0; border:0; background:transparent; line-height:0; border-radius:8px; }
+.residays-promo__app-link img { display:block; width:auto; height:45px; max-width:150px; }
+.residays-promo-shell .residays-promo__explore { color:#164d9b; font-size:14px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.residays-promo-shell .residays-promo__toggle { position:absolute; top:50%; right:20px; transform:translateY(-50%); display:grid; place-items:center; width:44px!important; min-width:44px!important; height:44px!important; min-height:44px!important; max-height:44px; padding:0!important; margin:0; border:1px solid #b7c9e4; border-radius:50%; background:#ffffffb8; color:var(--promo-navy); box-shadow:none; cursor:pointer; font:500 24px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important; }
+.residays-promo-shell a:focus-visible,.residays-promo__toggle:focus-visible { outline:3px solid #155eef; outline-offset:4px; }
+.residays-promo__toggle:hover { background:#fff; }
+.residays-promo__collapsed-label { display:none; align-items:center; gap:9px; font-size:14px; font-weight:650; }
+.residays-promo__collapsed-label img { display:block; width:40px; height:40px; border-radius:10px; }
+.residays-promo-shell[data-state="collapsed"] { position:fixed; top:14px; right:14px; z-index:1000; width:fit-content; margin:0; border:1px solid #153e79; border-radius:17px; background:#102b55; box-shadow:0 8px 24px #102b5526; }
+.residays-promo-shell[data-state="collapsed"] .residays-promo__inner { display:none; }
+.residays-promo-shell[data-state="collapsed"] .residays-promo__toggle { position:static; display:flex; transform:none; gap:12px; width:auto!important; height:56px!important; min-height:56px!important; max-height:none; padding:7px 13px 7px 7px!important; border:0; border-radius:16px; background:transparent; color:#fff; }
+.residays-promo-shell[data-state="collapsed"] .residays-promo__collapsed-label { display:flex; }
+@media (max-width: 720px) {
+ .residays-promo__inner { grid-template-columns:44px minmax(0,1fr); padding:14px; gap:10px 12px; }
+ .residays-promo__icon { width:44px; height:44px; border-radius:11px; }
+ .residays-promo__copy { padding-right:48px; }
+ .residays-promo__name { font-size:16px; line-height:1.3; letter-spacing:-.02em; opacity:1; }
+ .residays-promo__title,.residays-promo__detail { display:none; }
+ .residays-promo__short { display:block; font-size:14px; margin-top:3px!important; color:#405779!important; }
+ .residays-promo__actions { grid-column:1/-1; flex-direction:row; gap:20px; justify-content:flex-start; }
+ .residays-promo__app-link img { height:42px; }
+ .residays-promo-shell .residays-promo__toggle { top:14px; right:14px; transform:none; }
+ .residays-promo-shell[data-state="collapsed"] { top:8px; right:8px; border-radius:14px; }
+ .residays-promo-shell[data-state="collapsed"] .residays-promo__toggle { position:relative; width:52px!important; height:52px!important; min-height:52px!important; padding:6px!important; border-radius:13px; }
+ .residays-promo-shell[data-state="collapsed"] .residays-promo__collapsed-label>span { display:none; }
+ .residays-promo-shell[data-state="collapsed"] .residays-promo__symbol { position:absolute; right:-4px; top:-4px; width:20px; height:20px; border-radius:50%; background:#155eef; color:white; display:grid; place-items:center; font-size:16px; }
 }
-.residays-promo-banner__image { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #eef8ff; }
-.residays-promo__toggle { position: absolute; top: 10px; right: 12px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid rgba(255,255,255,.9); border-radius: 999px; background: rgba(5,27,73,.88); color: #fff; box-shadow: 0 3px 10px rgba(2,17,50,.3); cursor: pointer; font: 700 19px/1 system-ui, sans-serif; }
-.residays-promo__toggle:hover, .residays-promo__toggle:focus-visible { background: #0b3b91; outline: 3px solid rgba(68,139,255,.42); outline-offset: 2px; }
-.residays-promo__app-link { position: absolute; right: 52px; top: 10px; display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border: 1px solid rgba(255,255,255,.9); border-radius: 999px; background: rgba(5,27,73,.88); color: #fff; font: 700 12px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 3px 10px rgba(2,17,50,.3); }
-.residays-promo__app-link:hover, .residays-promo__app-link:focus-visible { background: #0b3b91; color: #fff; text-decoration: none; outline: 3px solid rgba(68,139,255,.42); outline-offset: 2px; }
-.residays-promo__collapsed-label { display: none; align-items: center; gap: 8px; min-height: 42px; padding: 0 15px 0 12px; color: #fff; font: 700 14px/1 system-ui, sans-serif; white-space: nowrap; }
-.residays-promo__mark { display: block; width: 48px; height: 48px; border-radius: 11px; background: #fff; object-fit: cover; }
-.residays-promo-shell[data-state="collapsed"] { position: fixed; top: 16px; right: 16px; z-index: 1000; display: flex; align-items: center; width: fit-content; height: auto; margin: 0; border: 2px solid var(--promo-navy); border-radius: 999px; background: linear-gradient(135deg,#082a67,#0e55da); box-shadow: 0 8px 22px rgba(4,25,67,.2); }
-.residays-promo-shell[data-state="collapsed"] .residays-promo-banner__image { display: none; }
-.residays-promo-shell[data-state="collapsed"] .residays-promo__collapsed-label { display: flex; }
-.residays-promo-shell[data-state="collapsed"] .residays-promo__app-link { display: none; }
-.residays-promo-shell[data-state="collapsed"] .residays-promo__toggle { position: static; display: grid; flex: 0 0 42px; width: 42px; height: 42px; border: 0; background: transparent; box-shadow: none; }
-@media (max-width: 720px) { .residays-promo-shell { height: auto; } .residays-promo-shell .residays-promo-banner__image { height: auto; } .residays-promo-shell:not([data-state="collapsed"]) .residays-promo__toggle { top: 6px; right: 7px; width: 56px; height: 28px; font-size: 17px; } .residays-promo__app-link { top: auto; right: auto; left: 8px; bottom: 6px; min-height: 28px; padding: 0 8px; font-size: 11px; } .residays-promo-shell[data-state="collapsed"] { top: 8px; right: 8px; } .residays-promo-shell[data-state="collapsed"] .residays-promo__mark { width: 38px; height: 38px; border-radius: 9px; } .residays-promo-shell[data-state="collapsed"] .residays-promo__collapsed-label { min-height: 38px; padding-left: 6px; padding-right: 8px; } }
-@media (prefers-reduced-motion: reduce) { .residays-promo-shell { transition: none; } }
-
 /* Shared responsive polish for every CountToday page and calculator. */
 @media (max-width: 720px) {
     body { padding: 10px !important; overflow-x: hidden; }
