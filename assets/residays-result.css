@@ -1,0 +1,46 @@
+/* Result calendar + ResiDays. Scoped to .rd-next; the calculator's own styles are untouched. */
+.rd-next { --navy:#102b55; --muted:#50627e; --line:#d7e2f2; --on:#2f6fed; --off:#e6edf8; margin:22px 0; border:1px solid var(--line); border-radius:22px; background:#fff; color:var(--navy); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; text-align:left; overflow:hidden; -webkit-font-smoothing:antialiased; }
+.rd-next[hidden] { display:none; }
+.rd-ca { --on:#d63a45; --off:#f1eaee; }
+.rd-next * { box-sizing:border-box; }
+.rd-next p, .rd-next h2, .rd-next ul, .rd-next figure { margin:0; padding:0; }
+.rd-narrow { display:none; }
+.rd-next__year { padding:24px 26px 22px; }
+.rd-next__head { display:flex; justify-content:space-between; align-items:baseline; gap:8px 20px; flex-wrap:wrap; margin-bottom:16px; }
+.rd-next .rd-next__label { font-size:17px; font-weight:680; letter-spacing:-.02em; }
+.rd-next__legend { display:flex; flex-wrap:wrap; gap:2px 16px; white-space:nowrap; font-size:13px; color:var(--muted); }
+.rd-next__legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; background:var(--off); }
+.rd-next__legend .on::before { background:var(--on); }
+.rd-next svg { display:block; width:100%; height:auto; overflow:visible; }
+.rd-next svg text { font-size:10.5px; fill:var(--muted); }
+.rd-next svg .on { fill:var(--on); }
+.rd-next svg .off { fill:var(--off); }
+.rd-next .rd-next__sum { margin-top:18px; font-size:15px; color:var(--muted); }
+.rd-next__sum strong { font-size:22px; font-weight:720; letter-spacing:-.03em; color:var(--navy); font-variant-numeric:tabular-nums; margin-right:2px; }
+.rd-next__sum span { margin-left:18px; padding-left:18px; border-left:1px solid var(--line); }
+.rd-next__app { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:28px 26px; background:linear-gradient(150deg,#f3f7ff,#e3ecfd); border-top:1px solid var(--line); }
+.rd-next .rd-next__maker { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:600; color:var(--muted); }
+.rd-next__maker img { border-radius:9px; box-shadow:0 3px 10px #102b551f; }
+.rd-next h2 { margin-top:14px; border:0; text-align:left; font-size:25px; line-height:1.15; font-weight:720; letter-spacing:-.035em; color:var(--navy); text-wrap:balance; }
+.rd-next__copy > h2 + p { margin-top:10px; font-size:15px; color:#405779; }
+.rd-next ul { list-style:none; margin-top:12px; font-size:14px; color:#405779; }
+.rd-next li { position:relative; padding-left:20px; }
+.rd-next li + li { margin-top:4px; }
+.rd-next li::before { content:""; position:absolute; left:2px; top:.42em; width:10px; height:5px; border:solid #2f6fed; border-width:0 0 2px 2px; transform:rotate(-45deg); }
+.rd-next__store { display:inline-block; margin-top:18px; line-height:0; border-radius:10px; transition:transform .18s ease; }
+.rd-next__store img { width:auto; height:48px; }
+.rd-next__store:hover { transform:translateY(-1px); }
+.rd-next__store:focus-visible { outline:3px solid #155eef; outline-offset:4px; }
+.rd-next__qr { flex:none; width:156px; text-align:center; }
+.rd-next__qr img { display:block; width:156px; height:156px; padding:12px; border-radius:18px; background:#fff; box-shadow:0 10px 30px #102b5517; }
+.rd-next__qr figcaption { margin-top:10px; font-size:13px; font-weight:600; color:var(--muted); }
+/* A phone cannot scan its own screen. */
+@media (max-width:720px), (hover:none) and (pointer:coarse) { .rd-next__qr { display:none; } }
+@media (max-width:560px) {
+    .rd-next { margin-inline:-10px; border-radius:18px; }
+    .rd-wide { display:none; } .rd-narrow { display:block; }
+    .rd-next__year { padding:20px 18px 18px; } .rd-next__app { padding:24px 18px; }
+    .rd-next h2 { font-size:23px!important; }
+    .rd-next__sum span { display:block; margin:4px 0 0; padding:0; border:0; }
+}
+@media (prefers-reduced-motion:reduce) { .rd-next__store { transition:none; } }
