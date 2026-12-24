@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Canada PR 730-Day Calculator | Days in the Last 5 Years | CountToday</title>
+    <meta name="description" content="Add your trips and see your days in Canada for the PR residency obligation: your last five years, how long you can still be away, and the date you would fall below 730.">
+    <link rel="canonical" href="https://www.counttoday.com/canada-pr-730-days">
+    <link rel="alternate" hreflang="en" href="https://www.counttoday.com/canada-pr-730-days">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.counttoday.com/zh/canada-pr-730-days">
+    <link rel="alternate" hreflang="x-default" href="https://www.counttoday.com/canada-pr-730-days">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Canada PR 730-Day Calculator">
+    <meta property="og:description" content="Add your trips and see your days in Canada for the PR residency obligation: your last five years, how long you can still be away, and the date you would fall below 730.">
+    <meta property="og:url" content="https://www.counttoday.com/canada-pr-730-days">
+    <meta property="og:site_name" content="CountToday">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5H4VFJ855J"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-5H4VFJ855J');
+    </script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canada PR 730-Day Calculator", "url": "https://www.counttoday.com/canada-pr-730-days", "description": "Add your trips and see your days in Canada for the PR residency obligation: your last five years, how long you can still be away, and the date you would fall below 730.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "publisher": {"@type": "Organization", "name": "CountToday", "url": "https://www.counttoday.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a new PR card restart the count?", "acceptedAnswer": {"@type": "Answer", "text": "No. The count follows the calendar, not the card."}}, {"@type": "Question", "name": "Which date should I count up to?", "acceptedAnswer": {"@type": "Answer", "text": "For a PR card renewal, use the day IRCC will receive your application. Officers count back from that date."}}, {"@type": "Question", "name": "I’m below 730. Have I lost my status?", "acceptedAnswer": {"@type": "Answer", "text": "Not from the number alone. Status ends through a formal decision, and officers can weigh humanitarian reasons. Talk to a licensed immigration lawyer or consultant before you travel or apply."}}, {"@type": "Question", "name": "Is 730 enough for citizenship?", "acceptedAnswer": {"@type": "Answer", "text": "No. Citizenship needs 1,095 days, counted differently. How the 1,095 days work"}}]}</script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261224-1">
+    <script src="/assets/residays-result.js?v=20261223-1" defer></script>
+    <script src="/assets/pr730.js?v=20261224-1" defer></script>
+</head>
+<body class="ct canada">
+    <header class="ct-top"><div class="ct-top__in"><a class="ct-logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1d5fe0"/><g fill="#fff"><rect x="6" y="6.5" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="11.8" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="6" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="12.1" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="6" y="17.7" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="17.7" width="4.4" height="4.4" rx="1.3" opacity=".45"/></g></svg>CountToday</a><nav aria-label="Primary"><a href="/">US Days Counter</a><a href="/CanadaDays">Canada Days Counter</a><a href="/CanadaDaysByI94">Canada Days by I-94</a><a href="/canada-pr-730-days" aria-current="page">Canada PR 730 Days</a><a href="/blog/">Blog</a><a href="/mx" lang="es">Español</a></nav></div></header>
+    <main class="container">
+        <h1>Canada PR 730-Day Calculator</h1>
+        <p class="ct-lead">Add your trips outside Canada. See how many days you have, and how long you can still be away.</p>
+        <form class="tool-panel pr-tool" id="pr730" novalidate>
+            <div class="tool-form">
+                <div class="pr-dates">
+                    <label><span>Became a permanent resident</span><input type="date" id="pr-date"></label>
+                    <label><span>Count up to</span><input type="date" id="check-date"></label>
+                </div>
+                <fieldset>
+                    <legend>Trips outside Canada</legend>
+                    <p>Go back five years. The day you leave and the day you return both count as days in Canada, so day trips can be left out.</p>
+                    <div id="trips"></div>
+                    <button class="quiet" type="button" id="add-trip">＋ Add a trip</button>
+                    <details><summary>Paste a list instead</summary>
+                        <label class="label" for="paste-trips">One trip per line: the day you left, then the day you came back</label>
+                        <textarea class="short" id="paste-trips" placeholder="2024-03-01 2024-03-20
+2025-07-04 2025-08-15"></textarea>
+                        <button class="quiet" type="button" id="paste-add">Add these trips</button>
+                    </details>
+                </fieldset>
+                <p class="pr-message" id="pr-message" role="status" hidden></p>
+                <button class="go" type="submit">Count my days</button>
+                <p class="disclaimer">Your dates stay in this browser. Nothing is sent or saved.</p>
+            </div>
+            <div class="pr-side">
+                <div class="pr-empty"><svg viewBox="0 0 330 120" aria-hidden="true"><clipPath id="e0"><rect y="0" width="330" height="17" rx="5"/></clipPath><g clip-path="url(#e0)"><rect class="in" y="0" width="330" height="17" opacity=".8"/><rect class="away" x="40" y="0" width="22" height="17"/><rect class="away" x="210" y="0" width="60" height="17"/></g><clipPath id="e1"><rect y="25" width="330" height="17" rx="5"/></clipPath><g clip-path="url(#e1)"><rect class="in" y="25" width="330" height="17" opacity=".8"/><rect class="away" x="120" y="25" width="14" height="17"/></g><clipPath id="e2"><rect y="50" width="330" height="17" rx="5"/></clipPath><g clip-path="url(#e2)"><rect class="in" y="50" width="330" height="17" opacity=".8"/><rect class="away" x="0" y="50" width="46" height="17"/><rect class="away" x="250" y="50" width="30" height="17"/></g><clipPath id="e3"><rect y="75" width="330" height="17" rx="5"/></clipPath><g clip-path="url(#e3)"><rect class="in" y="75" width="330" height="17" opacity=".8"/><rect class="away" x="150" y="75" width="90" height="17"/></g><clipPath id="e4"><rect y="100" width="330" height="17" rx="5"/></clipPath><g clip-path="url(#e4)"><rect class="in" y="100" width="330" height="17" opacity=".8"/><rect class="away" x="64" y="100" width="18" height="17"/><rect class="away" x="290" y="100" width="16" height="17"/></g></svg><p>Your five years will show here, day by day.</p></div>
+                <div id="pr-result" aria-live="polite" hidden></div>
+            </div>
+        </form>
+        <section class="app-card" id="pr-next" hidden>
+            <div><p class="maker"><img src="/assets/residays/icon-128.webp" width="38" height="38" alt="">ResiDays for iPhone, from the maker of CountToday</p><h2>Keep the count going.</h2><p>Save your trips once and add new ones as you go. ResiDays keeps your PR, citizenship and U.S. days up to date on your iPhone.</p>
+                <a class="store" data-placement="pr730" href="https://apps.apple.com/app/id6822970319"><img src="/assets/residays/app-store-en.svg" width="150" height="50" alt="Download ResiDays on the App Store"></a></div>
+            <img class="qr" src="/assets/residays/qr-get.svg" width="148" height="148" alt="">
+        </section>
+        <section class="content-section">
+            <h2>How the 730 days are counted</h2>
+            <div class="two-column"><div class="card"><h3>PR for five years or more</h3><p>Only the five years right before the count matter. The window moves forward every day, so older days in Canada keep dropping off.</p></div><div class="card"><h3>PR for less than five years</h3><p>The question is whether you can still reach 730 by your fifth anniversary as a PR. Days you haven’t lived yet are part of the answer.</p></div><div class="card"><h3>The day you leave and return</h3><p>Both are days in Canada. A trip from March 1 to March 10 is eight days away.</p></div></div>
+        </section>
+        <section class="content-section">
+            <h2>Why the number can stand still</h2>
+            <p>Come back to Canada and every new day adds one. If you were also living in Canada five years ago, an old day drops off at the same time. The total can sit still for months.</p><p>That is why this page gives you a date: when you would reach 730 if you stayed, or when you would fall below it if you left.</p>
+        </section>
+        <section class="content-section">
+            <h2>Days abroad that can still count</h2>
+            <p>IRCC may count time outside Canada when:</p>
+            <ul><li>you are with a spouse, common-law partner or, as a dependent child, a parent who is a Canadian citizen;</li><li>you work abroad full-time for a Canadian business or a Canadian government;</li><li>you are with a spouse, partner or parent who is a PR and works abroad full-time for one of those employers.</li></ul>
+            <p>This calculator doesn’t add those days. Read <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1466&amp;top=10" target="_blank" rel="noopener">IRCC’s conditions</a> and keep your proof.</p>
+        </section>
+        <section class="content-section">
+            <h2>Questions</h2>
+            <div class="faq"><h3>Does a new PR card restart the count?</h3><p>No. The count follows the calendar, not the card.</p><h3>Which date should I count up to?</h3><p>For a PR card renewal, use the day IRCC will receive your application. Officers count back from that date.</p><h3>I’m below 730. Have I lost my status?</h3><p>Not from the number alone. Status ends through a formal decision, and officers can weigh humanitarian reasons. Talk to a licensed immigration lawyer or consultant before you travel or apply.</p><h3>Is 730 enough for citizenship?</h3><p>No. Citizenship needs 1,095 days, counted differently. <a href="/blog/canada-citizenship-1095-days-physical-presence.html">How the 1,095 days work</a></p></div>
+        </section>
+        <section class="content-section">
+            <h2>More on the 730 days</h2>
+            <ul><li><a href="/blog/canada-pr-730-day-rule-rolling-window.html">The 730-day rule is a moving window</a></li><li><a href="/blog/canada-pr-renewal-self-check.html">A self-check before you renew your PR card</a></li><li><a href="/CanadaDaysByI94">Rebuild your Canada days from I-94 history</a></li></ul>
+        </section>
+        <section class="content-section">
+            <h2>Official sources</h2>
+            <ul><li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/permanent-residence/card/permanent-resident-determination.html" target="_blank" rel="noopener">IRCC: how officers calculate the five years</a></li><li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5445-applying-permanent-resident-card-card-first-application-replacement-renewal-change-gender-identifier.html" target="_blank" rel="noopener">IRCC guide 5445, Appendix A: residency obligation</a></li><li><a href="https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-28.html" target="_blank" rel="noopener">Immigration and Refugee Protection Act, section 28</a></li></ul>
+            <p class="disclaimer">Rules checked December 24, 2026. This page counts days. It isn’t legal advice or a decision on your status. <a hreflang="zh-Hans" lang="zh-Hans" href="/zh/canada-pr-730-days">中文版</a></p>
+        </section>
+    </main>
+    <footer class="ct-foot"><div class="ct-foot__in"><div><a class="ct-logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1d5fe0"/><g fill="#fff"><rect x="6" y="6.5" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="11.8" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="6" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="12.1" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="6" y="17.7" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="17.7" width="4.4" height="4.4" rx="1.3" opacity=".45"/></g></svg>CountToday</a><p>Day counters for the U.S. and Canada, from the maker of ResiDays.</p><p>&copy; 2026 CountToday</p></div><div><strong>Calculators</strong><a href="/">US Days Counter</a><a href="/CanadaDays">Canada Days Counter</a><a href="/CanadaDaysByI94">Canada Days by I-94</a><a href="/canada-pr-730-days">Canada PR 730 Days</a></div><div><strong>Guides</strong><a href="/blog/">Blog</a><a href="/us-residency-101.html">US Residency 101</a><a href="/canada-residency-101.html">Canada Residency 101</a></div><div><strong>CountToday</strong><a href="/about.html">About Us</a><a href="/contact.html">Contact Us</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/residays/">ResiDays for iPhone</a></div></div></footer>
+</body>
+</html>

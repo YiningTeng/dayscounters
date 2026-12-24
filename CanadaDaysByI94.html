@@ -90,103 +90,102 @@
     </script>
 
     <!-- CSS Styles -->
-    <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="/assets/residays-promo.css?v=20261202-1">
     <script src="/assets/residays-promo.js?v=20261202-1" defer></script>
     <link rel="stylesheet" href="/assets/residays-result.css?v=20261223-1">
     <script src="/assets/residays-result.js?v=20261223-1" data-country="ca" defer></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261224-1">
+    <script src="/assets/i94-check.js?v=20261224-1" data-country="ca" defer></script>
 </head>
-<body>
-    <div class="site-nav">
-        <a href="/">US Days Counter</a>
-        <a href="/CanadaDays">Canada Days Counter</a>
-        <a href="/CanadaDaysByI94">Canada by I-94</a>
-        <a href="/us-residency-101.html">US Residency 101</a>
-        <a href="/canada-residency-101.html">Canada Residency 101</a>
-        <a href="/about.html">About</a>
-    </div>
-    <div class="container">
+<body class="ct canada">
+    <header class="ct-top"><div class="ct-top__in"><a class="ct-logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1d5fe0"/><g fill="#fff"><rect x="6" y="6.5" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="11.8" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="6" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="12.1" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="6" y="17.7" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="17.7" width="4.4" height="4.4" rx="1.3" opacity=".45"/></g></svg>CountToday</a><nav aria-label="Primary"><a href="/">US Days Counter</a><a href="/CanadaDays">Canada Days Counter</a><a href="/CanadaDaysByI94" aria-current="page">Canada Days by I-94</a><a href="/canada-pr-730-days">Canada PR 730 Days</a><a href="/blog/">Blog</a><a href="/mx" lang="es">Español</a></nav></div></header>
+    <main class="container">
         <h1>Canada Days Counter based on I-94</h1>
         <div class="description">
             This browser-based calculator estimates the days you spent in Canada by reading the I-94 history many travelers already use to review U.S. entries and departures. It is most useful when you cross the U.S.-Canada border regularly and want a structured starting point before checking your records manually.
         </div>
-        <div class="instructions">
+        <div class="tool-panel">
+            <div class="instructions">
             <p>This tool calculates the number of days spent in Canada based on your I-94 travel history. To use:</p>
             <ol>
                 <li>Go to <a href="https://i94.cbp.dhs.gov/search/history-search" target="_blank">https://i94.cbp.dhs.gov/search/history-search</a>.</li>
                 <li>Input your information and copy the table under "Travel History Results".</li>
-                <li>Paste the content into the text box below. For example:</li>
-                <pre>1    2024-12-10    Departure    840
+                <li>Paste the content into the text box. For example:
+                    <pre>1    2024-12-10    Departure    840
 2    2024-12-02    Arrival    BLA
 3    2024-11-28    Departure    840
-4    2024-11-09    Arrival    BLA</pre>
-                <li>(Optional) Enter your Permanent Resident Approval Date in the field below.</li>
+4    2024-11-09    Arrival    BLA</pre></li>
+                <li>(Optional) Enter your Permanent Resident Approval Date in the date field.</li>
                 <li>(Optional) Enter dates when you were in neither Canada nor the U.S. in the format "date date" (e.g., "2024-11-15 2024-11-20") to exclude those days from the calculation.</li>
                 <li>Click "Confirm" to calculate the total days in Canada.</li>
             </ol>
         </div>
-        <div class="label">Travel history from <a href="https://i94.cbp.dhs.gov/search/history-search" target="_blank">https://i94.cbp.dhs.gov/search/history-search</a>:</div>
-        <textarea id="input" placeholder="Paste your travel history here... Example:
+            <div class="tool-form">
+                <label class="label" for="input">Travel history from CBP:</label>
+                <textarea id="input" placeholder="Paste your travel history here... Example:
 1    2024-12-10    Departure    840
 2    2024-12-02    Arrival    BLA
 3    2024-11-28    Departure    840
 4    2024-11-09    Arrival    BLA"></textarea>
-        <div class="label">Permanent Resident Approval Date (optional):</div>
-        <input type="date" id="approvalDate" placeholder="Permanent Resident Approval Date (optional)">
-        <div class="label">Dates in neither Canada nor the U.S. (optional, format "date date"):</div>
-        <textarea id="excludedDates" placeholder="Enter dates in neither Canada nor the U.S. here... Example:
+                <label class="label" for="approvalDate">Permanent Resident Approval Date (optional):</label>
+                <input type="date" id="approvalDate">
+                <label class="label" for="excludedDates">Dates in neither Canada nor the U.S. (optional, format "date date"):</label>
+                <textarea class="short" id="excludedDates" placeholder="Enter dates in neither Canada nor the U.S. here... Example:
 2024-11-29 2024-11-30
 2024-12-12 2024-12-15"></textarea>
-        <button onclick="calculateDays()">Confirm</button>
-        <div id="beforeApprovalResult" class="result-box" style="display: none;"></div>
-        <div id="afterApprovalResult" class="result-box" style="display: none;"></div>
-        <div id="result" class="result" style="display: none;"></div>
-        <div class="disclaimer">
+                <button onclick="calculateDays()">Confirm</button>
+                <div class="disclaimer">
             Disclaimer: None of the information entered will be stored. This is just a calculator. The information provided on this site is not guaranteed to be accurate. You are encouraged to double-check the data.
         </div>
-        <h2>When This Canada I-94 Method Works Best</h2>
-        <p>This page is designed for visitors who enter and leave the United States by land or air and want to estimate the time between a U.S. departure and the next U.S. arrival. For many travelers, that period represents time spent in Canada, but the result still needs a reasonableness check against passport stamps, airline records, and personal travel notes.</p>
-
-        <h2>How the Calculation Is Interpreted</h2>
-        <p>The calculator reads your travel history in chronological order, looks for U.S. departure records followed by the next U.S. arrival record, and counts the days between them as time outside the United States. In this Canada-focused version, those periods are treated as Canada days unless you list dates that should be excluded.</p>
+            </div>
+            <div class="tool-out">
+                <div id="beforeApprovalResult" class="result-box" style="display: none;"></div>
+                <div id="afterApprovalResult" class="result-box" style="display: none;"></div>
+                <div id="result" class="result" style="display: none;"></div>
+            </div>
+        </div>
+        <section class="content-section">
+            <h2>When This Canada <span class="nw">I-94</span> Method Works Best</h2>
+            <p>This page is designed for visitors who enter and leave the United States by land or air and want to estimate the time between a U.S. departure and the next U.S. arrival. For many travelers, that period represents time spent in Canada, but the result still needs a reasonableness check against passport stamps, airline records, and personal travel notes.</p>
+        </section>
+        <section class="content-section">
+            <h2>How the Calculation Is Interpreted</h2>
+            <p>The calculator reads your travel history in chronological order, looks for U.S. departure records followed by the next U.S. arrival record, and counts the days between them as time outside the United States. In this Canada-focused version, those periods are treated as Canada days unless you list dates that should be excluded.</p>
         <div class="example">
             <h4>Why the optional exclusion box matters</h4>
             <p>If you departed the U.S. on Monday, spent several days in Mexico or another country, and then entered Canada before returning to the U.S., the raw gap would overstate your Canada total. The optional excluded-date field lets you subtract those non-Canada days from the estimate.</p>
         </div>
-
-        <h2>Important Limitations</h2>
-        <ul>
+        </section>
+        <section class="content-section">
+            <h2>Important Limitations</h2>
+            <ul>
             <li>I-94 history is a helpful source, but it can contain gaps or delayed corrections.</li>
             <li>Border-day treatment may differ depending on the rule you are applying.</li>
             <li>This calculator does not determine legal status by itself; it provides an estimate to review.</li>
             <li>If your route included countries other than Canada, use the excluded-date field to adjust the count.</li>
         </ul>
-
-        <h2>Suggested Review Workflow</h2>
-        <ol>
+        </section>
+        <section class="content-section">
+            <h2>Suggested Review Workflow</h2>
+            <ol>
             <li>Paste your I-94 history and confirm the departure and arrival sequence looks complete.</li>
             <li>Add a PR approval date only if you need a before-and-after breakdown.</li>
             <li>List periods spent outside both Canada and the U.S. in the excluded-date box.</li>
             <li>Compare the result against your passport, tickets, or other travel evidence.</li>
             <li>Keep your final supporting notes in case you need to explain the calculation later.</li>
         </ol>
-
-        <h2>Related Reading and Official Sources</h2>
-        <ul>
+        </section>
+        <section class="content-section">
+            <h2>Related Reading and Official Sources</h2>
+            <ul>
             <li><a href="https://i94.cbp.dhs.gov/search/history-search" target="_blank" rel="noopener noreferrer">CBP I-94 Travel History</a></li>
             <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html" target="_blank" rel="noopener noreferrer">IRCC services and immigration resources</a></li>
             <li><a href="/canada-residency-101.html">Canada Residency 101</a></li>
             <li><a href="/CanadaDays">Canada Days Counter for manual date ranges</a></li>
         </ul>
-        <div class="footer">
-            &copy; 2025 CountToday. All rights reserved.
-            <a href="/about.html">About Us</a> |
-            <a href="/contact.html">Contact Us</a> |
-            <a href="/privacy-policy.html">Privacy Policy</a> |
-            <a href="/us-residency-101.html">US Residency 101</a> |
-            <a href="/canada-residency-101.html">Canada Residency 101</a>
-        </div>
-    </div>
+        </section>
+    </main>
+    <footer class="ct-foot"><div class="ct-foot__in"><div><a class="ct-logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1d5fe0"/><g fill="#fff"><rect x="6" y="6.5" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="11.8" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="6" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="12.1" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="6" y="17.7" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="17.7" width="4.4" height="4.4" rx="1.3" opacity=".45"/></g></svg>CountToday</a><p>Day counters for the U.S. and Canada, from the maker of ResiDays.</p><p>&copy; 2026 CountToday</p></div><div><strong>Calculators</strong><a href="/">US Days Counter</a><a href="/CanadaDays">Canada Days Counter</a><a href="/CanadaDaysByI94">Canada Days by I-94</a><a href="/canada-pr-730-days">Canada PR 730 Days</a></div><div><strong>Guides</strong><a href="/blog/">Blog</a><a href="/us-residency-101.html">US Residency 101</a><a href="/canada-residency-101.html">Canada Residency 101</a></div><div><strong>CountToday</strong><a href="/about.html">About Us</a><a href="/contact.html">Contact Us</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/residays/">ResiDays for iPhone</a></div></div></footer>
 
     <!-- JavaScript for Calculation -->
     <script>

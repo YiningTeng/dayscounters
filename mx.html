@@ -89,185 +89,68 @@
     </script>
 
     <!-- CSS Styles -->
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
-            line-height: 1.6;
-        }
-        .site-nav {
-            max-width: 920px;
-            margin: 0 auto 20px auto;
-            background: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-            padding: 12px 18px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px 14px;
-            justify-content: center;
-            font-size: 14px;
-        }
-        .site-nav a {
-            color: #0056b3;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .site-nav a:hover {
-            text-decoration: underline;
-        }
-        .container {
-            max-width: 920px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 24px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-        textarea {
-            width: 100%;
-            min-height: 150px;
-            margin-bottom: 10px;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 14px;
-            box-sizing: border-box;
-        }
-        input[type="date"] {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 14px;
-            box-sizing: border-box;
-        }
-        button {
-            display: inline-block;
-            background-color: #007BFF;
-            color: #fff;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        button:hover {
-            background-color: #0056b3;
-        }
-        .result {
-            margin-top: 20px;
-            padding: 10px;
-            background-color: #e9ffe9;
-            border: 1px solid #d4ffd4;
-            border-radius: 4px;
-        }
-        .instructions {
-            margin-bottom: 20px;
-            padding: 12px;
-            background-color: #fff3cd;
-            border: 1px solid #ffeeba;
-            border-radius: 4px;
-        }
-        .result-box {
-            margin-top: 10px;
-            padding: 10px;
-            background-color: #f0f8ff;
-            border: 1px solid #d1e7ff;
-            border-radius: 4px;
-        }
-        .label {
-            font-weight: bold;
-            margin-bottom: 5px;
-            display: block;
-        }
-        .description {
-            margin-bottom: 20px;
-            font-size: 16px;
-        }
-        .info-panel,
-        .content-section {
-            margin-top: 24px;
-        }
-        .info-panel {
-            background: #f8f9fb;
-            border-left: 4px solid #007BFF;
-            padding: 14px 16px;
-        }
-        .disclaimer {
-            margin-top: 20px;
-            font-size: 12px;
-            color: #666;
-            text-align: center;
-        }
-        .footer {
-            margin-top: 20px;
-            font-size: 12px;
-            color: #666;
-            text-align: center;
-        }
-    </style>
     <link rel="stylesheet" href="/assets/residays-promo.css?v=20261202-1">
     <script src="/assets/residays-promo.js?v=20261202-1" defer></script>
     <link rel="stylesheet" href="/assets/residays-result.css?v=20261223-1">
     <script src="/assets/residays-result.js?v=20261223-1" data-country="us" defer></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261224-1">
+    <script src="/assets/i94-check.js?v=20261224-1" data-country="us" defer></script>
 </head>
-<body>
-    <div class="site-nav" aria-label="Navegación principal">
-        <a href="/">US Days Counter</a>
-        <a href="/CanadaDays">Canada Days Counter</a>
-        <a href="/CanadaDaysByI94">Canada Days by I-94</a>
-        <a href="/mx" aria-current="page">Español</a>
-        <a href="/us-residency-101.html">US Residency 101</a>
-        <a href="/canada-residency-101.html">Canada Residency 101</a>
-        <a href="/about.html">About</a>
-    </div>
-    <div class="container">
+<body class="ct">
+    <header class="ct-top"><div class="ct-top__in"><a class="ct-logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1d5fe0"/><g fill="#fff"><rect x="6" y="6.5" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="11.8" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="6" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="12.1" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="6" y="17.7" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="17.7" width="4.4" height="4.4" rx="1.3" opacity=".45"/></g></svg>CountToday</a><nav aria-label="Navegación principal"><a href="/mx" aria-current="page">Días en EE. UU.</a><a href="/CanadaDays">Días en Canadá</a><a href="/CanadaDaysByI94">Canadá por I-94</a><a href="/canada-pr-730-days">PR de Canadá: 730 días</a><a href="/blog/">Blog</a><a href="/" lang="en">English</a></nav></div></header>
+    <main class="container">
         <h1>Contador de Días en EE. UU. basado en I-94</h1>
         <div class="description">
             Esta herramienta basada en navegador estima cuántos días has estado físicamente en EE. UU. usando el historial de viajes que aparece en el sistema oficial I-94. Está pensada para personas que revisan cronologías de residencia, ciudadanía o temas fiscales relacionados con presencia física.
         </div>
-        <div class="info-panel">
-            <h2>Qué hace esta herramienta</h2>
-            <p>El contador está diseñado para ayudarte a revisar periodos de presencia física en EE. UU. usando el historial de entradas y salidas que aparece en el sistema I-94. Es útil como apoyo inicial cuando estás organizando tus propios registros de viaje.</p>
-            <p>Si estás preparando documentación para impuestos, inmigración o residencia, conviene comparar el resultado con tus sellos, reservas, recibos y cualquier documento oficial adicional que tengas guardado.</p>
-        </div>
-        <div class="instructions">
+        <div class="tool-panel">
+            <div class="instructions">
             <p>Esta herramienta calcula el número de días pasados en EE. UU. basado en tu historial de viajes del I-94. Para usarla:</p>
             <ol>
                 <li>Ve a <a href="https://i94.cbp.dhs.gov/search/history-search" target="_blank">https://i94.cbp.dhs.gov/search/history-search</a>.</li>
                 <li>Ingresa tu información y copia la tabla bajo "Travel History Results".</li>
-                <li>Pega el contenido en el cuadro de texto a continuación. Por ejemplo:</li>
-                <pre>1    2024-12-11    Arrival    BLA
+                <li>Pega el contenido en el cuadro de texto. Por ejemplo:
+                    <pre>1    2024-12-11    Arrival    BLA
 2    2024-12-10    Departure    840
 3    2024-12-02    Arrival    MSE
 4    2024-11-28    Departure    Unavailable
-5    2024-11-09    Arrival    BLA</pre>
-                <li>(Opcional) Ingresa tu fecha de aprobación de residencia permanente en el campo a continuación.</li>
+5    2024-11-09    Arrival    BLA</pre></li>
+                <li>(Opcional) Ingresa tu fecha de aprobación de residencia permanente en el campo de fecha.</li>
                 <li>Haz clic en "Confirmar" para calcular el total de días.</li>
             </ol>
         </div>
-        <textarea id="input" placeholder="Pega tu historial de viajes aquí... Ejemplo:
+            <div class="tool-form">
+                <label class="label" for="input">Tu historial de viajes</label>
+                <textarea id="input" placeholder="Pega tu historial de viajes aquí... Ejemplo:
 1    2024-12-11    Arrival    BLA
 2    2024-12-10    Departure    840
 3    2024-12-02    Arrival    MSE
 4    2024-11-28    Departure    Unavailable
 5    2024-11-09    Arrival    BLA"></textarea>
-        <div class="label">Fecha de Aprobación de Residencia Permanente (opcional):</div>
-        <input type="date" id="approvalDate" placeholder="Fecha de Aprobación de Residencia Permanente (opcional)">
-        <button onclick="calculateDays()">Confirmar</button>
-        <div id="beforeApprovalResult" class="result-box" style="display: none;"></div>
-        <div id="afterApprovalResult" class="result-box" style="display: none;"></div>
-        <div id="result" class="result" style="display: none;"></div>
-        <div class="content-section">
+                <label class="label" for="approvalDate">Fecha de Aprobación de Residencia Permanente (opcional):</label>
+                <input type="date" id="approvalDate">
+                <button onclick="calculateDays()">Confirmar</button>
+                <div class="disclaimer">
+            Descargo de responsabilidad: Ninguna de la información ingresada será almacenada. Esto es solo una calculadora. La información proporcionada en este sitio no está garantizada para ser precisa. Se te recomienda verificar los datos.
+        </div>
+            </div>
+            <div class="tool-out">
+                <div id="beforeApprovalResult" class="result-box" style="display: none;"></div>
+                <div id="afterApprovalResult" class="result-box" style="display: none;"></div>
+                <div id="result" class="result" style="display: none;"></div>
+            </div>
+        </div>
+        <section class="content-section">
+            <h2>Qué hace esta herramienta</h2>
+            <p>El contador está diseñado para ayudarte a revisar periodos de presencia física en EE. UU. usando el historial de entradas y salidas que aparece en el sistema I-94. Es útil como apoyo inicial cuando estás organizando tus propios registros de viaje.</p>
+            <p>Si estás preparando documentación para impuestos, inmigración o residencia, conviene comparar el resultado con tus sellos, reservas, recibos y cualquier documento oficial adicional que tengas guardado.</p>
+        </section>
+        <section class="content-section">
             <h2>Cómo interpretar el resultado</h2>
             <p>El total mostrado refleja los periodos calculados a partir de los eventos de llegada y salida presentes en el texto pegado. Si la última fila indica una llegada sin salida posterior, la herramienta cuenta desde esa fecha hasta hoy.</p>
             <p>Esto puede ser útil para revisar presencia física aproximada, pero no sustituye una determinación oficial. Los registros I-94 pueden tener omisiones o diferencias en viajes por frontera terrestre, correcciones posteriores o cambios en el historial mostrado por la autoridad.</p>
-
+        </section>
+        <section class="content-section">
             <h2>Cuándo revisar con más cuidado</h2>
             <ul>
                 <li>Si una entrada o salida falta en el historial.</li>
@@ -275,7 +158,8 @@
                 <li>Si usas el cálculo para ciudadanía, residencia, impuestos o una solicitud oficial.</li>
                 <li>Si tu fecha de aprobación de residencia permanente afecta el recuento que necesitas separar.</li>
             </ul>
-
+        </section>
+        <section class="content-section">
             <h2>Buenas prácticas antes de confiar en el cálculo</h2>
             <ul>
                 <li>Revisa que las filas copiadas del I-94 estén completas y en el orden esperado.</li>
@@ -283,24 +167,17 @@
                 <li>Guarda una copia de tu historial antes de hacer cualquier trámite importante.</li>
                 <li>Confirma reglas específicas con fuentes oficiales o con un profesional si tu caso es sensible.</li>
             </ul>
-
+        </section>
+        <section class="content-section">
             <h2>Recursos oficiales</h2>
             <ul>
                 <li><a href="https://i94.cbp.dhs.gov/search/history-search" target="_blank">CBP: Historial de viajes I-94</a></li>
-                <li><a href="https://www.uscis.gov/citizenship/learn-about-citizenship/continuous-residence-and-physical-presence-requirements-for-naturalization" target="_blank">USCIS: Presencia física y residencia continua</a></li>
+                <li><a href="https://www.uscis.gov/citizenship/continuous-residence-and-physical-presence-requirements-for-naturalization" target="_blank">USCIS: Presencia física y residencia continua</a></li>
                 <li><a href="https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test" target="_blank">IRS: Substantial Presence Test</a></li>
             </ul>
-        </div>
-        <div class="disclaimer">
-            Descargo de responsabilidad: Ninguna de la información ingresada será almacenada. Esto es solo una calculadora. La información proporcionada en este sitio no está garantizada para ser precisa. Se te recomienda verificar los datos.
-        </div>
-        <div class="footer">
-            &copy; 2025 CountToday. Todos los derechos reservados.
-            <a href="/about.html">About Us</a> |
-            <a href="/contact.html">Contact Us</a> |
-            <a href="/privacy-policy.html">Privacy Policy</a>
-        </div>
-    </div>
+        </section>
+    </main>
+    <footer class="ct-foot"><div class="ct-foot__in"><div><a class="ct-logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1d5fe0"/><g fill="#fff"><rect x="6" y="6.5" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="11.8" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="6.5" width="4.4" height="4.4" rx="1.3"/><rect x="6" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="12.1" width="4.4" height="4.4" rx="1.3"/><rect x="17.6" y="12.1" width="4.4" height="4.4" rx="1.3" opacity=".45"/><rect x="6" y="17.7" width="4.4" height="4.4" rx="1.3"/><rect x="11.8" y="17.7" width="4.4" height="4.4" rx="1.3" opacity=".45"/></g></svg>CountToday</a><p>Contadores de días para EE. UU. y Canadá, de los creadores de ResiDays.</p><p>&copy; 2026 CountToday</p></div><div><strong>Calculadoras</strong><a href="/mx">Días en EE. UU.</a><a href="/CanadaDays">Días en Canadá</a><a href="/CanadaDaysByI94">Canadá por I-94</a><a href="/canada-pr-730-days">PR de Canadá: 730 días</a></div><div><strong>Guías (en inglés)</strong><a href="/blog/">Blog</a><a href="/us-residency-101.html">US Residency 101</a><a href="/canada-residency-101.html">Canada Residency 101</a></div><div><strong>CountToday</strong><a href="/about.html">Acerca de</a><a href="/contact.html">Contacto</a><a href="/privacy-policy.html">Privacidad</a><a href="/residays/">ResiDays para iPhone</a></div></div></footer>
 
     <!-- JavaScript for Calculation -->
     <script>
